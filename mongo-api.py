@@ -152,6 +152,11 @@ def post_calificacion(datos: dict):
     db.calificaciones_pasajero.insert_one(calificacion)
     return {"mensaje": "Calificación guardada"}
 
+@app.get("/pasajeros/{documento}/calificaciones")
+def get_calificaciones_pasajero(documento: str):
+    calificaciones = db.calificaciones_pasajero.find({"documento_pasajero": documento},
+                                                     {"_id": 0}).sort("fecha_creacion", -1)
+    return list(calificaciones)
 
 # RF7 
 @app.put("/resenas/{id_viaje}/{documento_pasajero}/respuesta")
