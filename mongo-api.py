@@ -36,7 +36,7 @@ def post_resena(datos: dict):
     if ya_existe:
         return {"error": "Ya reseñaste este viaje"}
     
-    {
+    resena = {
         "id_viaje": datos["id_viaje"],
         "documento_conductor": datos["documento_conductor"],
         "nombre_conductor": datos["nombre_conductor"],
